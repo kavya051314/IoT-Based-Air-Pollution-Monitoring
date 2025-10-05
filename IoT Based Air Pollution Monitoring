@@ -1,0 +1,16 @@
+#include <ESP8266WiFi.h>
+#include <BlynkSimpleEsp8266.h>
+char auth[]="Auth";
+char ssid[]="WiFi";
+char pass[]="Pass";
+#define MQ A0
+void setup(){
+  pinMode(MQ,INPUT);
+  Blynk.begin(auth,ssid,pass);
+}
+void loop(){
+  Blynk.run();
+  int gas=analogRead(MQ);
+  Blynk.virtualWrite(V1,gas);
+  delay(2000);
+}
